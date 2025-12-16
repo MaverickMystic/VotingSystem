@@ -1,9 +1,83 @@
+import { createHashRouter, RouterProvider, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import Results from "./pages/Results";
+import TeacherLayout from "./layouts/TeacherLayout";
+import StudentLayout from "./layouts/StudentLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import TeacherDashboard from "./pages/teacher/TeacherDashboard";
+import StudentDashboard from "./pages/student/StudentDashboard";
+import { CandidateForm, CandidateList } from "./pages/admin/candidates";
+import ProtectRoute from "./utils/ProtectRoute"; // your auth guard component
+import AdminLayout from "./layouts/AdminLayout";
+import RoleRedirect from "./utils/RoleRedirect";
+import { CategoryForm, CategoryList } from "./pages/admin/categories";
+import VotingController from "./pages/admin/voting/VotingController";
+import UserManagement from "./pages/admin/users/UserManagement";
 
+const router = createHashRouter([
+  {
+    path: "/",
+    element: (
+      <ProtectRoute>
+        <RoleRedirect />
+      </ProtectRoute>
+    ),
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/results",
+    element: <Results />,
+  },
+  {
+    path: "/admin",
+    element: (
+      <ProtectRoute roles={["admin"]}>
+        <AdminLayout />
+      </ProtectRoute>
+    ),
+    children: [
+      { index: true, element: <AdminDashboard /> },
+      //candidate routes
+      { path: "candidates", element: <CandidateList /> },
+      {path:"candidates/new", element:<CandidateForm/>},
+      {path:"candidates/edit/:id", element:<CandidateForm/>},
+      //category routes
+      {path:"categories",element:<CategoryList/>},
+       {path:"categories/new", element:<CategoryForm/>},
+      {path:"categorites/edit/:id", element:<CategoryForm/>},
+      //voting controller
+      {path:"voting-control",element:<VotingController/>},
+      //users
+      {path:"users",element:<UserManagement/>}
+    ],
+  },
+  {
+    path: "/teacher",
+    element: (
+      <ProtectRoute roles={["teacher"]}>
+        <TeacherLayout />
+      </ProtectRoute>
+    ),
+    children: [{ index: true, element: <TeacherDashboard /> }],
+  },
+  {
+    path: "/student",
+    element: (
+      <ProtectRoute roles={["student"]}>
+        <StudentLayout />
+      </ProtectRoute>
+    ),
+    children: [{ index: true, element: <StudentDashboard /> }],
+  },
+  {
+    path: "*",
+    element: <Navigate to="/" replace />,
+  },
+]);
 
-function App() {
-  return (
-    <div className="text-red-400">App</div>
-  )
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App
