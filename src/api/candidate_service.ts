@@ -13,6 +13,18 @@ const filePath = `${data.gender}/${photoname}`;
   if (uploadError) 
   {
     console.log("Upload Error:", uploadError);
+
+    const { data, error } = await supabase
+    .storage
+    .from('candidates')
+    .remove([filePath]);
+
+  if (error) {
+    console.error('Error deleting files:', error);
+  } else {
+    console.log('Files deleted successfully:', data);
+  }
+
     throw uploadError;
   }
 
@@ -54,6 +66,15 @@ export const getFemaleCandidates=async()=>{
     }
     return data;
 
+}
+export const getCandidateBaseOnGender=async(gender:string)=>{
+  
+   const {data,error}=await supabase.from("candidates").select("*").eq("gender",gender);
+  if(error){
+    console.log("Fetch Error",error);
+   
+  }
+   return data;
 }
 export const deleteCandidate=async(id:string)=>{
     const {data,error}=await supabase.from("candidates").delete().eq("id",id);
