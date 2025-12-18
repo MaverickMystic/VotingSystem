@@ -19,7 +19,7 @@ const StudentDashboard = () => {
         
         {/* --- Logo & Welcome Text --- */}
         <div className="flex flex-col items-center gap-2">
-          <img src={logo} className="w-20 h-20" alt="NSPU Logo" />
+          <img src={logo} className="w-15 h-15" alt="NSPU Logo" />
 
           <p className=" font-bold text-xl text-center"  style={{ color: "#9AB1D2" }}>
             2025 – 2026        Fresher Welcome

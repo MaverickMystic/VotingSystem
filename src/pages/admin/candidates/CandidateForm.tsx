@@ -4,7 +4,6 @@ import { useState } from "react";
 import border from "../../../assets/border.png";
 import {
   candidateFormSchema,
-  
   type CandidateFormData,
 } from "../../../schema/CandidateSchema";
 import bg from "../../../assets/o.jpg";
@@ -33,20 +32,7 @@ function CandidateForm() {
   };
 
   const onSubmit = async (data: CandidateFormData) => {
-    const {age,gender,major,name,photo}=data;
-    const height = Number(`${data.heightFeet}.${data.heightInches}`);
-
-    const formattedData={
-      age,
-      gender,
-      major,
-      name,
-      photo,
-      height
-    }
-  
-
-    mutation.mutate(formattedData, {
+    mutation.mutate(data, {
       onSuccess: () => {
         alert("Candidate saved successfully");
         reset();
@@ -152,139 +138,44 @@ function CandidateForm() {
               )}
             </div>
 
-            {/* Gender */}
-            <div>
-              <label htmlFor="gender" className="font-semibold text-gray-800">
-                Gender
-              </label>
-              <select
-                {...register("gender")}
-                id="gender"
-                defaultValue=""
-                className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold  placeholder:text-gray-400 placeholder:font-semibold"
-              >
-                <option value="" disabled>
-                  Select Gender
-                </option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
-              {errors.gender && (
-                <p className="text-red-600 text-sm mt-1">
-                  {errors.gender.message}
-                </p>
-              )}
-            </div>
-            <div>
-              <label htmlFor="major" className="font-semibold text-gray-800">
-                Major
-              </label>
-
-              <select
-                {...register("major")}
-                id="major"
-                defaultValue=""
-                className="w-full p-2 rounded-md border border-blue-300 bg-white
-               focus:outline-none focus:ring-2 focus:ring-blue-400
-               text-gray-600 font-semibold"
-              >
-                <option value="" disabled>
-                  Select Major
-                </option>
-
-                <option value="civil">Civil</option>
-                <option value="architecture">Architecture</option>
-                <option value="electronic">Electronic</option>
-                <option value="electrical_power">Electrical Power</option>
-                <option value="ceit">
-                  Computer Engineering and Information Technology
-                </option>
-                <option value="mechanical">Mechanical</option>
-                <option value="agricultural">Agricultural</option>
-                <option value="cst">CST</option>
-              </select>
-
-              {errors.major && (
-                <p className="text-red-600 text-sm mt-1">
-                  {errors.major.message}
-                </p>
-              )}
-            </div>
-
-            {/* Age and Height */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="age" className="font-semibold text-gray-800">
-                  Age
-                </label>
-                <input
-                  {...register("age")}
-                  min={17}
-                  max={90}
-                  type="number"
-                  id="age"
-                  placeholder="Enter Age"
-                  className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold  placeholder:text-gray-400 placeholder:font-semibold"
-                />
-                {errors.age && (
-                  <p className="text-red-600 text-sm mt-1">
-                    {errors.age.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-  <label className="font-semibold text-gray-800">Height</label>
-  <div className="flex gap-4">
-    {/* Feet input */}
-    <div className="flex-1">
-      <input
-        {...register("heightFeet", {
-          valueAsNumber: true,
-          min: 4,
-          max: 8,
-          validate: (value) =>
-            Number.isInteger(value) || "Feet must be an integer",
-        })}
-        type="number"
-        step={1}
-        min={4}
-        max={8}
-        placeholder="Feet"
-        className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold placeholder:text-gray-400 placeholder:font-semibold"
-        id="heightFeet"
-      />
-      {errors.heightFeet && (
-        <p className="text-red-600 text-sm mt-1">{errors.heightFeet.message}</p>
-      )}
-    </div>
-
-    {/* Inches input */}
-    <div className="flex-1">
-      <input
-        {...register("heightInches", {
-          valueAsNumber: true,
-          min: 0,
-          max: 11,
-          validate: (value) =>
-            Number.isInteger(value) || "Inches must be an integer",
-        })}
-        type="number"
-        step={1}
-        min={0}
-        max={11}
-        placeholder="Inches"
-        className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold placeholder:text-gray-400 placeholder:font-semibold"
-        id="heightInches"
-      />
-      {errors.heightInches && (
-        <p className="text-red-600 text-sm mt-1">{errors.heightInches.message}</p>
-      )}
-    </div>
-  </div>
+        {/* Gender */}
+<div>
+  <label htmlFor="gender" className="font-semibold text-gray-800">
+    Gender
+  </label>
+  <select
+    {...register("gender")}
+    id="gender"
+    defaultValue=""
+    className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold placeholder:text-gray-400 placeholder:font-semibold"
+  >
+    <option value="" disabled>
+      Select Gender
+    </option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  {errors.gender && (
+    <p className="text-red-600 text-sm mt-1">{errors.gender.message}</p>
+  )}
 </div>
 
-            </div>
+{/* Group */}
+<div>
+  <label htmlFor="group" className="font-semibold text-gray-800">
+    Group
+  </label>
+  <input
+    {...register("group")}
+    type="number"
+    min={1}
+    placeholder="Set group number"
+    className="w-full p-2 rounded-md border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-600 font-semibold placeholder:text-gray-400 placeholder:font-semibold"
+  />
+  {errors.group && (
+    <p className="text-red-600 text-sm mt-1">{errors.group.message}</p>
+  )}
+</div>
 
             {/* Submit Button */}
             {mutation.isError && (

@@ -1,3 +1,4 @@
+
 import type { CandidateData } from "../schema/CandidateSchema";
 import { supabase } from "../supabaseClient";
 
@@ -37,9 +38,6 @@ const filePath = `${data.gender}/${photoname}`;
     .insert({
       name: data.name,
       gender: data.gender,
-      age: data.age,
-      height: data.height,
-        major: data.major,
       photo_url: imageData.publicUrl,
     });
 
@@ -84,3 +82,27 @@ export const deleteCandidate=async(id:string)=>{
     }
     return data;
 }
+export const getCandidatesbyGroup=async()=>{
+  const {data,error}=await supabase.from("candidates").select("*").order("gender",{ascending:false});
+  
+      if(error){
+        console.log("Group Candidate Error:",error);
+        throw error;
+      }
+
+   
+    const items = data ?? [];
+
+    
+    const groupBy = <T, K extends PropertyKey>(arr: T[], keyFn: (item: T) => K) =>
+      arr.reduce((acc: Record<string, T[]>, item) => {
+        const key = String(keyFn(item));
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(item);
+        return acc;
+      }, {});
+
+    const result = groupBy(items, (item: any) => item.group_no);
+    console.log(result);
+    return result;
+  }
