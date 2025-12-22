@@ -15,6 +15,8 @@ import VotingController from "./pages/admin/voting/VotingController";
 import UserManagement from "./pages/admin/users/UserManagement";
 import Selection from "./pages/student/Selection";
 import DetailVoting from "./pages/teacher/DetailVoting";
+import AdminGroupPage from "./pages/admin/candidates/Group";
+import BestCouple from "./pages/student/BestCouple";
 
 const router = createHashRouter([
   {
@@ -50,6 +52,7 @@ const router = createHashRouter([
       {path:"categories",element:<CategoryList/>},
       //voting controller
       {path:"voting-control",element:<VotingController/>},
+      {path:"group",element:<AdminGroupPage/>},
       //users
       {path:"users",element:<UserManagement/>}
     ],
@@ -77,7 +80,8 @@ const router = createHashRouter([
     children: [
       { index: true, element: <StudentDashboard /> },
       {path:"king-selections",element:<Selection/>},
-      {path:"queen-selections",element:<Selection/>}
+      {path:"queen-selections",element:<Selection/>},
+      {path:"best-couple",element:<BestCouple/>}
     ],
   },
   {

@@ -6,7 +6,8 @@ type Profile = {
   id: string;
   role: "admin" | "student" | "teacher";
   has_votemale:boolean;
-  has_votefemale:boolean
+  has_votefemale:boolean;
+  has_couplevote:boolean;
 };
 
 type AuthContextType = {
@@ -59,7 +60,7 @@ export const AuthContextProvider = ({
   const fetchProfile = async (userId: string) => {
     const { data, error } = await supabase
       .from("profiles")
-      .select("role,id,has_votemale,has_votefemale")
+      .select("role,id,has_votemale,has_votefemale,has_couplevote")
       .eq("id", userId)
       .single();
 

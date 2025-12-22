@@ -3,11 +3,12 @@ import {  useState } from "react";
 import CandidateCard from "../../../components/admin/CandidateCard";
 import { useMaleCandidates } from "../../../hooks/useMaleCandidates";
 import { useFemaleCandidates } from "../../../hooks/useFemaleCandidates";
+import { supabase } from "../../../supabaseClient";
 
 
 function CandidateList() {
-   const { data: Malecandidates = [] ,isLoading:MaleCandidateLoading,isError:MaleCandidateError} =  useMaleCandidates();
-   const {data:Femalecandidates=[],isLoading:FemaleCandidateLoading,isError:FemaleCandidateError} = useFemaleCandidates();
+   const { data: Malecandidates = [] ,isLoading:MaleCandidateLoading,isError:MaleCandidateError,refetch:malerefetch} =  useMaleCandidates();
+   const {data:Femalecandidates=[],isLoading:FemaleCandidateLoading,isError:FemaleCandidateError,refetch:femalerefetch} = useFemaleCandidates();
   const [selectedCandidate, setSelectedCandidate] = useState< string| null>(null);
   const handleCandidateClick = (id: string) => {
     if(selectedCandidate === id){
@@ -24,7 +25,14 @@ function CandidateList() {
   if(MaleCandidateError || FemaleCandidateError){
     return <div>Error loading candidates. Please try again later.</div>
   }
-
+  const deletecandidate=async()=>{
+     const {error}=await supabase.from("candidates").delete().eq("id",selectedCandidate);
+   if(error){
+    return error;
+   }
+   malerefetch();
+   femalerefetch();
+  }
   return (
     <div className="w-full flex flex-col items-center justify-center bg-gray-50" >
       <div className=" w-full my-1  flex flex-col items-center justify-center  ">
@@ -85,7 +93,7 @@ function CandidateList() {
       </div>
    {
     selectedCandidate && (
-         <button className="absolute bottom-10 px-3 py-1 bg-blue-400 border border-blue-200 rounded-full font-semibold  hover:bg-blue-500 hover:text-white transition duration-300">
+         <button onClick={deletecandidate} className="absolute bottom-10 px-3 py-1 bg-blue-400 border border-blue-200 rounded-full font-semibold  hover:bg-blue-500 hover:text-white transition duration-300">
           DELETE
       </button>
     )

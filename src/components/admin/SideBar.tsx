@@ -15,6 +15,9 @@ const navItems = [
     name: "Categories",
     path: "/admin/categories",
   },
+   {
+    name:"Group",path:"/admin/group"
+   },
   { name: "Voting Control", path: "/admin/voting-control" },
   { name: "Users", path: "/admin/users" },
 ];

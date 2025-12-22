@@ -9,9 +9,9 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useCandidateWithGender } from "../../hooks/useCandidateWithGender";
 import { useAuth } from "../../hooks/useAuth";
-import ConfirmVote from "../../components/confirmVote";
 import { useVoteMutation } from "../../hooks/useVote";
 import { useSettings } from "../../hooks/useSettings";
+import ConfirmVote from "../../components/ConfirmVote";
 
 const ChevronLeft = () => <span className="text-xl font-bold">&lt;</span>;
 const ChevronRight = () => <span className="text-xl font-bold">&gt;</span>;
@@ -101,11 +101,10 @@ const Selection = () => {
     }, {
       onSuccess: () => {
         setShowConfirm(false);
-        // localStorage is handled inside useVoteMutation onSuccess
+
       },
       onError: (error: any) => {
         if (error.message.includes("policy")) {
-          // If RLS fails, double check if it was a lock or a double vote
           setAlreadyVotedError(true);
         }
         setShowConfirm(false);
@@ -141,14 +140,14 @@ const Selection = () => {
         className="min-h-screen max-w-150 w-full flex justify-center bg-fixed bg-center relative"
         style={{ backgroundImage: `url(${gender === "male" ? kingbg : queenbg})` }}
       >
-        <div className="w-full max-w-sm flex flex-col items-center py-5 px-4 relative">
+        <div className="w-full max-w-sm flex flex-col items-center py-5 pt-4 relative">
           <img
             src={gender === "male" ? kingcrown : queencrown}
-            className="w-24 h-24 mb-2"
+            className="w-30 h-30 "
             alt="Crown"
           />
 
-          <div className="text-center mb-3">
+          <div className="text-center mb-10 -mt-5">
             <h1 className={`text-2xl font-bold ${gender === "male" ? "text-[#4F6F99]" : "text-[#C85F8A]"}`}>
               {gender === "male" ? "King Selections" : "Queen Selections"}
             </h1>
@@ -165,7 +164,7 @@ const Selection = () => {
             />
           </div>
 
-          <div className="flex justify-between w-full px-10 absolute bottom-20">
+          <div className="flex justify-between w-full px-10 absolute bottom-30">
             <button onClick={prev} className="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md active:scale-90 transition" style={{ backgroundColor: gender === "male" ? "#4A6FA5" : "#B0486E" }}><ChevronLeft /></button>
             <button onClick={next} className="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md active:scale-90 transition" style={{ backgroundColor: gender === "male" ? "#4A6FA5" : "#B0486E" }}><ChevronRight /></button>
           </div>

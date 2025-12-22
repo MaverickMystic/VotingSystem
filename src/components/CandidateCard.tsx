@@ -11,35 +11,38 @@ type CandidateCardProps = {
 };
 
 const CandidateCard = React.memo(
-  ({ photoUrl, name, department, border, gender ,onVoteClick}: CandidateCardProps) => {
-    
+  ({
+    photoUrl,
+    name,
+    department,
+    border,
+    gender,
+    onVoteClick,
+  }: CandidateCardProps) => {
     return (
-      <div className="flex flex-col items-center">
-        {/* Photo Frame */}
-        <div className="flex justify-center">
-          <div
-            className="relative w-92 h-92"
-            style={{
-              backgroundImage: `url(${border})`, // your SVG frame
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              width: "330px",
-              backgroundSize: "cover",
-              height: "430px",
-            }}
-          >
-            {/* Student photo inside */}
+
+      <div className="flex flex-col  justify-center w-full">
+        <div className="flex justify-center items-center ">
+          <div className="relative w-100 h-110">
+            {/* PHOTO (under) */}
             <img
               src={photoUrl}
               alt="Student"
-              className="absolute top-1/2 left-1/2 w-53 pr-1 h-80 object-cover rounded-[60%/60%] -translate-x-1/2 -translate-y-1/2"
+              className="absolute inset-0 mt-7 m-auto w-70 h-90 object-cover rounded-[80%/80%] z-10"
+            />
+
+            {/* BORDER (over) */}
+            <div
+              className="absolute -mt-10 inset-0 bg-no-repeat bg-center bg-cover z-20 pointer-events-none"
+              style={{ backgroundImage: `url(${border})`,
+          
+            }}
             />
           </div>
         </div>
 
-        {/* Name */}
         <div
-          className={`px-3 py-0 rounded-full text-lg font-extrabold text-center mt-4 ${
+          className={`text-lg font-extrabold text-center mt-2 ${
             gender === "male" ? "text-[#4F6F99]" : "text-[#C48BA3]"
           }`}
         >
@@ -48,24 +51,21 @@ const CandidateCard = React.memo(
 
         {/* Department */}
         <p
-          className={`text-sm font-semibold text-center px-4 ${
+          className={`text-sm font-semibold text-center ${
             gender === "male" ? "text-[#4F6F99]" : "text-[#C48BA3]"
           }`}
         >
           {department}
         </p>
-        <div className="w-full flex items-center justify-center mt-6 ">
+
+        {/* Vote button */}
+        <div className="flex justify-center mt-6">
           <button
-           onClick={onVoteClick}
-            className="border px-8 py-2 rounded-full bg-gray-200"
-            style={{ borderColor: "#4F6F99" }}
+          onClick={onVoteClick}
+            className="border px-8 py-2 rounded-full bg-gray-200 font-bold"
+            style={{ color: gender === "male" ? "#4F6F99" : "#C48BA3" }}
           >
-            <h1
-              style={{ color: gender === "male" ? "#4F6F99" : "#C48BA3" }}
-              className=" font-bold"
-            >
-              Vote
-            </h1>
+            Vote
           </button>
         </div>
       </div>
