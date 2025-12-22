@@ -16,7 +16,6 @@ import UserManagement from "./pages/admin/users/UserManagement";
 import Selection from "./pages/student/Selection";
 import DetailVoting from "./pages/teacher/DetailVoting";
 
-
 const router = createHashRouter([
   {
     path: "/",

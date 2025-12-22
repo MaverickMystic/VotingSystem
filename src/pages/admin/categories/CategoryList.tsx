@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import type { Category } from "../../../api/categories_service";
 import { useCategories } from "../../../hooks/useCategories";
+import { useSettings } from "../../../hooks/useSettings";
 
 type NewCategory = {
   name: string;
@@ -21,7 +22,7 @@ function CategoryList() {
     deleting,
     isLoading,
   } = useCategories();
-
+  const {updateWeights}=useSettings();
   useEffect(() => {
     if (Categories) setCategories(Categories);
   }, [Categories]);
@@ -84,7 +85,7 @@ function CategoryList() {
   const handleSave = async () => {
     try {
       setIsSaving(true);
-
+      await updateWeights(totalWeight); 
       await updateCategories(
         categories.map((c) => ({
           id: c.id,

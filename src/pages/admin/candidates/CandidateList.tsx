@@ -55,9 +55,6 @@ function CandidateList() {
                 key={candidate.id}
                 id={candidate.id}
                 name={candidate.name}
-                email={candidate.email}
-                age={candidate.age}
-                height={candidate.height}
                 photoUrl={candidate.photo_url}
               />
                </div>
@@ -79,9 +76,6 @@ function CandidateList() {
                 key={candidate.id}
                 id={candidate.id}
                 name={candidate.name}
-                email={candidate.email}
-                age={candidate.age}
-                height={candidate.height}
                 photoUrl={candidate.photo_url}
               />
               </div>

@@ -7,10 +7,12 @@ type CandidateCardProps = {
   department?: string;
   border?: string;
   gender?: string;
+  onVoteClick: () => void;
 };
 
 const CandidateCard = React.memo(
-  ({ photoUrl, name, department, border, gender }: CandidateCardProps) => {
+  ({ photoUrl, name, department, border, gender ,onVoteClick}: CandidateCardProps) => {
+    
     return (
       <div className="flex flex-col items-center">
         {/* Photo Frame */}
@@ -54,6 +56,7 @@ const CandidateCard = React.memo(
         </p>
         <div className="w-full flex items-center justify-center mt-6 ">
           <button
+           onClick={onVoteClick}
             className="border px-8 py-2 rounded-full bg-gray-200"
             style={{ borderColor: "#4F6F99" }}
           >

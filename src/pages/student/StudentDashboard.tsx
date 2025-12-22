@@ -6,7 +6,9 @@ import queen from "../../assets/female_crown.png";
 import { useNavigate } from "react-router-dom";
 
 const StudentDashboard = () => {
-  const navigate=useNavigate();
+ 
+  const navigate = useNavigate();
+ 
   const navigatetoKingorQueen=(path:string)=>{
    navigate(path);
   }
@@ -43,7 +45,7 @@ const StudentDashboard = () => {
               className="-mt-4 px-6 h-10 rounded-full text-white font-bold"
               style={{ backgroundColor: "#9AB1D2" }}
             >
-              Tap to Vote KING
+         Tap to Vote KING
             </button>
           </div>
 
@@ -58,7 +60,7 @@ const StudentDashboard = () => {
               className="mt-3 px-6 h-10 rounded-full text-white font-bold"
               style={{ backgroundColor: "#9AB1D2" }}
             >
-              Tap to Vote QUEEN
+          Tap to Vote Queen
             </button>
           </div>
         </div>

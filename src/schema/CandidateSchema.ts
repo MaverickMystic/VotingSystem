@@ -7,7 +7,11 @@ export const candidateSchema = z.object({
   gender: z.enum(["male", "female"], {
     message:"Gender is required"
   }),
-  
+  group: z
+  .string()
+  .nonempty("Group is required")
+  .transform((val) => Number(val))
+  .refine((val) => !isNaN(val), { message: "Group must be a number" }),
   photo: z.instanceof(File, { message: "Photo is required" }),
 });
 

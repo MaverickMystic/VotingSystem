@@ -38,6 +38,7 @@ const filePath = `${data.gender}/${photoname}`;
     .insert({
       name: data.name,
       gender: data.gender,
+      group_no:data.group,
       photo_url: imageData.publicUrl,
     });
 
