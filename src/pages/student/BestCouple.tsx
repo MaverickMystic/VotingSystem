@@ -9,7 +9,7 @@ import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
 import ConfirmVote from "../../components/ConfirmGroup";
 const BestCouple = () => {
   const { profile } = useAuth();
-  const { refetch: refreshSettings, settings } = useSettings();
+  const { refetch: refreshSettings} = useSettings();
   const { groups, isLoading, castVote } = useGroups();
 
   const [index, setIndex] = useState(0);

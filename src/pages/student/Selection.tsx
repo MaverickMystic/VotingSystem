@@ -19,6 +19,7 @@ const ChevronRight = () => <span className="text-xl font-bold">&gt;</span>;
 type Candidate = {
   id: string;
   name: string;
+  group_no:number;
   gender: string;
   photo_url: string;
 };
@@ -62,20 +63,14 @@ const Selection = () => {
 
   useEffect(() => { setIndex(0); }, [candidates.length]);
 
-  /**
-   * JUST-IN-TIME VALIDATION
-   * Triggered when clicking "Vote" on the CandidateCard
-   */
+
   const handleVoteAttempt = async () => {
     if (!profile) return;
 
-    // 1. Fetch fresh settings immediately from DB
     const { data: latestSettings } = await refreshSettings();
-    
-    // 2. Check System Status (Pause/End)
+   
     const isSystemLocked = latestSettings?.voting_locked || !latestSettings?.is_active || latestSettings?.has_ended;
     
-    // 3. Check User Status
     const userId = profile.id;
     const dbVoted = gender === "male" ? profile.has_votemale : profile.has_votefemale;
     const localVoted = localStorage.getItem(`voted_${gender}_${userId}`) === "true";
@@ -112,7 +107,7 @@ const Selection = () => {
     });
   };
 
-  // Pagination Logic
+
   const changeIndex = (newIndex: number) => {
     setFade(false); 
     setTimeout(() => {
@@ -159,6 +154,7 @@ const Selection = () => {
               photoUrl={candidate.photo_url}
               border={gender === "male" ? kingborder : queenborder}
               name={candidate.name}
+              group={candidate.group_no}
               gender={gender}
               onVoteClick={handleVoteAttempt} // Updated handler
             />

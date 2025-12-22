@@ -4,7 +4,7 @@ type CandidateCardProps = {
   id?: string;
   photoUrl?: string;
   name?: string;
-  department?: string;
+  group?:number;
   border?: string;
   gender?: string;
   onVoteClick: () => void;
@@ -14,13 +14,13 @@ const CandidateCard = React.memo(
   ({
     photoUrl,
     name,
-    department,
+    group,
     border,
     gender,
+
     onVoteClick,
   }: CandidateCardProps) => {
     return (
-
       <div className="flex flex-col  justify-center w-full">
         <div className="flex justify-center items-center ">
           <div className="relative w-100 h-110">
@@ -34,15 +34,21 @@ const CandidateCard = React.memo(
             {/* BORDER (over) */}
             <div
               className="absolute -mt-10 inset-0 bg-no-repeat bg-center bg-cover z-20 pointer-events-none"
-              style={{ backgroundImage: `url(${border})`,
-          
-            }}
+              style={{ backgroundImage: `url(${border})` }}
             />
           </div>
         </div>
-
+        <div className="w-full flex justify-center  items-center">
+          <div
+            className={`rounded-4xl w-15 h-15 flex justify-center text-center items-center border-white ${
+              gender === "male" ? "text-[#4F6F99]" : "text-[#C48BA3]"
+            } font-extrabold text-4xl bg-blue-100  border`}
+          >
+            {group}
+          </div>
+        </div>
         <div
-          className={`text-lg font-extrabold text-center mt-2 ${
+          className={`text-lg font-extrabold text-center mt-4 ${
             gender === "male" ? "text-[#4F6F99]" : "text-[#C48BA3]"
           }`}
         >
@@ -50,18 +56,12 @@ const CandidateCard = React.memo(
         </div>
 
         {/* Department */}
-        <p
-          className={`text-sm font-semibold text-center ${
-            gender === "male" ? "text-[#4F6F99]" : "text-[#C48BA3]"
-          }`}
-        >
-          {department}
-        </p>
+   
 
         {/* Vote button */}
         <div className="flex justify-center mt-6">
           <button
-          onClick={onVoteClick}
+            onClick={onVoteClick}
             className="border px-8 py-2 rounded-full bg-gray-200 font-bold"
             style={{ color: gender === "male" ? "#4F6F99" : "#C48BA3" }}
           >
