@@ -14,11 +14,10 @@ const navItems = [
   {
     name: "Categories",
     path: "/admin/categories",
-    children: [
-      { name: "Category List", path: "/admin/categories" },
-      { name: "Add Category", path: "/admin/categories/new" },
-    ],
   },
+   {
+    name:"Group",path:"/admin/group"
+   },
   { name: "Voting Control", path: "/admin/voting-control" },
   { name: "Users", path: "/admin/users" },
 ];

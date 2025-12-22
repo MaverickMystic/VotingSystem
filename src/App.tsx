@@ -7,12 +7,16 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
 import { CandidateForm, CandidateList } from "./pages/admin/candidates";
-import ProtectRoute from "./utils/ProtectRoute"; // your auth guard component
+import ProtectRoute from "./utils/ProtectRoute"; 
 import AdminLayout from "./layouts/AdminLayout";
 import RoleRedirect from "./utils/RoleRedirect";
-import { CategoryForm, CategoryList } from "./pages/admin/categories";
+import { CategoryList } from "./pages/admin/categories";
 import VotingController from "./pages/admin/voting/VotingController";
 import UserManagement from "./pages/admin/users/UserManagement";
+import Selection from "./pages/student/Selection";
+import DetailVoting from "./pages/teacher/DetailVoting";
+import AdminGroupPage from "./pages/admin/candidates/Group";
+import BestCouple from "./pages/student/BestCouple";
 
 const router = createHashRouter([
   {
@@ -46,10 +50,9 @@ const router = createHashRouter([
       {path:"candidates/edit/:id", element:<CandidateForm/>},
       //category routes
       {path:"categories",element:<CategoryList/>},
-       {path:"categories/new", element:<CategoryForm/>},
-      {path:"categorites/edit/:id", element:<CategoryForm/>},
       //voting controller
       {path:"voting-control",element:<VotingController/>},
+      {path:"group",element:<AdminGroupPage/>},
       //users
       {path:"users",element:<UserManagement/>}
     ],
@@ -61,7 +64,11 @@ const router = createHashRouter([
         <TeacherLayout />
       </ProtectRoute>
     ),
-    children: [{ index: true, element: <TeacherDashboard /> }],
+    children: [
+      { index: true, element: <TeacherDashboard /> },
+      {path:"detail-voting/:group-no",element:<DetailVoting/>}
+    ],
+
   },
   {
     path: "/student",
@@ -70,7 +77,12 @@ const router = createHashRouter([
         <StudentLayout />
       </ProtectRoute>
     ),
-    children: [{ index: true, element: <StudentDashboard /> }],
+    children: [
+      { index: true, element: <StudentDashboard /> },
+      {path:"king-selections",element:<Selection/>},
+      {path:"queen-selections",element:<Selection/>},
+      {path:"best-couple",element:<BestCouple/>}
+    ],
   },
   {
     path: "*",

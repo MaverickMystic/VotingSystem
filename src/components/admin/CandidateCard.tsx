@@ -1,24 +1,19 @@
 type CandidateCardProps = {
   id?: string;
   name?: string;
-  email?: string;
-  age?: number;
-  height?: number;
   photoUrl?: string;
 };
 
-function CandidateCard({ name, age, height, photoUrl }: CandidateCardProps) {
-  const feet = Math.floor(Number(height));
-  const inches = Math.round((Number(height) - feet) * 10);
-
+function CandidateCard({ name, photoUrl }: CandidateCardProps) {
+ 
   return (
-    <div className="w-full grid grid-cols-4 items-center bg-blue-50 border border-gray-200 rounded-xl px-6 py-3 shadow-sm font-sans cursor-pointer">
+    <div className="w-full grid grid-cols-4 items-center bg-blue-50 border border-gray-200 rounded-xl px-6 py-2 shadow-sm font-sans cursor-pointer">
       {/* Photo */}
       <div className="flex justify-center">
         <img
           src={photoUrl}
           alt={name}
-          className="w-16 h-16 rounded-full object-cover"
+          className="w-20 h-20 rounded-full object-cover bg-gray-400"
         />
       </div>
 
@@ -27,20 +22,6 @@ function CandidateCard({ name, age, height, photoUrl }: CandidateCardProps) {
         <h1 className="font-semibold text-gray-800 text-lg leading-snug">
           {name}
         </h1>
-      </div>
-
-      <div className="flex  items-end justify-center text-blue-400 text-sm font-semibold">
-      
-          <span>Age:</span>
-          <span>{age}</span>
-      
-      </div>
-      {/* Height */}
-      <div className="flex  items-end justify-center text-blue-400 text-sm font-semibold">
-        <span>Height:</span>
-        <span>
-          {feet}'{inches}"
-        </span>
       </div>
     </div>
   );

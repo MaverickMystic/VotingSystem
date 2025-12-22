@@ -5,6 +5,9 @@ import { supabase } from "../supabaseClient";
 type Profile = {
   id: string;
   role: "admin" | "student" | "teacher";
+  has_votemale:boolean;
+  has_votefemale:boolean;
+  has_couplevote:boolean;
 };
 
 type AuthContextType = {
@@ -57,7 +60,7 @@ export const AuthContextProvider = ({
   const fetchProfile = async (userId: string) => {
     const { data, error } = await supabase
       .from("profiles")
-      .select("role,id")
+      .select("role,id,has_votemale,has_votefemale,has_couplevote")
       .eq("id", userId)
       .single();
 
@@ -88,7 +91,11 @@ export const AuthContextProvider = ({
 
   const signOut=async()=>{
     await supabase.auth.signOut();
-    localStorage.clear();
+    Object.keys(localStorage).forEach((key) => {
+    if (key.startsWith("sb-")) {
+      localStorage.removeItem(key);
+    }
+  });
     setProfile(null);
     setUser(null);
   }

@@ -5,14 +5,14 @@ type PhotoPreviewProps = {
 function BorderCard({preview,border}:PhotoPreviewProps) {
   return (
           <div
-                className="relative w-96 h-96"
+                className="relative w-92 h-92"
                 style={{
                   backgroundImage: `url(${border})`, // your SVG frame
                   backgroundRepeat: "no-repeat",
                   backgroundPosition: "center",
-                  width: "350px",
+                  width: "330px",
                   backgroundSize: "cover",
-                  height: "450px",
+                  height: "430px",
                 }}
               >
                 {/* Student photo inside */}

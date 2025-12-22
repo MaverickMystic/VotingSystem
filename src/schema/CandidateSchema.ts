@@ -7,11 +7,11 @@ export const candidateSchema = z.object({
   gender: z.enum(["male", "female"], {
     message:"Gender is required"
   }),
-
-  age: z.coerce.number().int().min(18, "Must be 18 or older"),
-  height: z.coerce.number().min(3, "Height must be at least 3ft"),
-  major: z.string().min(2, "Major is required "),
-
+  group: z
+  .string()
+  .nonempty("Group is required")
+  .transform((val) => Number(val))
+  .refine((val) => !isNaN(val), { message: "Group must be a number" }),
   photo: z.instanceof(File, { message: "Photo is required" }),
 });
 
@@ -20,12 +20,11 @@ export const candidateFormSchema = z.object({
   gender: z.enum(["male", "female"], {
     message:"Gender is required"
   }),
-
-  age: z.coerce.number().int().min(18, "Must be 18 or older"),
-  heightFeet: z.coerce.number().min(3, "Height must be at least 3ft"),
-  heightInches: z.coerce.number().min(0).max(11, "Inches must be between 0 and 11"),
-  major: z.string().min(2, "Major is required "),
-
+group: z
+  .string()
+  .nonempty("Group is required")
+  .transform((val) => Number(val))
+  .refine((val) => !isNaN(val), { message: "Group must be a number" }),
   photo: z.instanceof(File, { message: "Photo is required" }),
 });
 
